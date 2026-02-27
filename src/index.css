@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Work+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 153 40% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 153 40% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 153 40% 10%;
+
+    --primary: 153 40% 18%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 172 58% 39%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 150 10% 96%;
+    --muted-foreground: 153 15% 45%;
+
+    --accent: 42 76% 66%;
+    --accent-foreground: 153 40% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 15% 90%;
+    --input: 150 15% 90%;
+    --ring: 172 58% 39%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 150 10% 98%;
+    --sidebar-foreground: 153 40% 18%;
+    --sidebar-primary: 153 40% 18%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 150 10% 95%;
+    --sidebar-accent-foreground: 153 40% 18%;
+    --sidebar-border: 150 15% 90%;
+    --sidebar-ring: 172 58% 39%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .text-mono {
+    @apply font-mono text-secondary tracking-wider;
+  }
+
+  .section-padding {
+    @apply px-6 py-20 md:px-12 lg:px-24 lg:py-28;
+  }
+
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-sm border border-border rounded-lg;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(153 40% 18%), hsl(172 58% 39%));
+  }
+
+  .gradient-accent {
+    background: linear-gradient(135deg, hsl(42 76% 66%), hsl(42 76% 56%));
+  }
+
+  @keyframes scan-line {
+    0% { transform: translateY(-100%); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(100%); opacity: 0; }
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 0.3; transform: scale(0.95); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+
+  .animate-scan {
+    animation: scan-line 4s ease-in-out infinite;
+  }
+
+  .animate-pulse-dot {
+    animation: pulse-dot 3s ease-in-out infinite;
+  }
+}
